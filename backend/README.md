@@ -24,6 +24,7 @@ Python FastAPI backend for the Ads Platform (Model B: Partner Ad Account). Integ
    - `APP_URL` – base URL of the API (e.g. `http://localhost:8000`)
    - `META_APP_ID`, `META_APP_SECRET` – Meta app credentials (Partner Business Manager)
    - `DATABASE_URL` – PostgreSQL URL (e.g. `postgresql://user:pass@localhost:5432/admanager`)
+   - `FRONTEND_URL` (optional) – UI URL for redirect after Meta OAuth (e.g. `http://localhost:5173`)
 
 3. Create the database and run migrations:
 
@@ -51,6 +52,7 @@ Python FastAPI backend for the Ads Platform (Model B: Partner Ad Account). Integ
 - **Leads:** `POST /api/leads` (body: client_id, name, email, phone?, fbclid?, ad_id?)
 - **Events:** `POST /api/events` (body: lead_id, event_name, event_time, user_data?, custom_data?)
 - **Dashboard:** `GET /api/clients/{id}/insights`, `GET /api/clients/{id}/leads`, `GET /api/clients/{id}/campaigns`
+- **Redirect (tracking):** `GET /r/{campaign_id}?fbclid=...` – records click and 302 to client website
 
 ## Meta Marketing API (stubs)
 
