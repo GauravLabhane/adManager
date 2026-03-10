@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ads Platform</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Ads Platform</h1>
+      <div id="header-actions">
+        <span id="partner-meta-status" class="meta-status"></span>
+        <a href="#" id="connect-partner-meta" class="btn btn-sm hidden">Connect partner Meta</a>
+        <a href="#/" id="back-to-clients" class="btn hidden">Back to clients</a>
+      </div>
+    </header>
+
+    <!-- Admin: client list -->
+    <main id="view-clients" class="view">
+      <section class="card">
+        <h2>Clients</h2>
+        <details>
+          <summary>Add client</summary>
+          <div class="form-row">
+            <label for="client-name">Name</label>
+            <input type="text" id="client-name" placeholder="Client name">
+          </div>
+          <div class="form-row">
+            <label for="client-email">Email</label>
+            <input type="email" id="client-email" placeholder="client@example.com">
+          </div>
+          <div class="form-row">
+            <label for="client-website-url">Website URL (optional)</label>
+            <input type="url" id="client-website-url" placeholder="https://client-site.com">
+          </div>
+          <button type="button" id="add-client" class="btn btn-primary">Add client</button>
+        </details>
+        <div id="clients-list-wrap">Loading…</div>
+      </section>
+    </main>
+
+    <!-- Client view (admin or client user) -->
+    <main id="view-client" class="view hidden">
+      <div id="client-view-breadcrumb" class="breadcrumb"></div>
+      <section class="card">
+        <h2>Facebook (Meta)</h2>
+        <p id="client-meta-status" class="meta-status">Checking…</p>
+        <div class="button-row">
+          <button type="button" id="connect-fb-client" class="btn btn-primary">Connect Facebook</button>
+          <button type="button" id="copy-oauth-url" class="btn">Copy OAuth link</button>
+        </div>
+      </section>
+      <section class="card" id="onboarding-card">
+        <h2>Onboarding</h2>
+        <p id="onboarding-checklist" class="onboarding-checklist">—</p>
+        <div class="onboarding-steps">
+          <div class="form-row">
+            <button type="button" id="create-ad-account" class="btn btn-primary">Create ad account</button>
+            <span id="ad-account-status" class="step-status"></span>
+          </div>
+          <p class="hint">Step 2: Use “Connect Facebook” above, then return here.</p>
+          <div class="form-row">
+            <button type="button" id="fetch-pages" class="btn">Fetch my pages</button>
+            <select id="pages-select" class="hidden">
+              <option value="">Select a page…</option>
+            </select>
+            <button type="button" id="link-page" class="btn btn-primary hidden">Link page</button>
+            <span id="page-status" class="step-status"></span>
+          </div>
+          <div class="form-row">
+            <button type="button" id="create-pixel" class="btn">Create pixel</button>
+            <span id="pixel-status" class="step-status"></span>
+          </div>
+          <div class="form-row">
+            <label for="client-website-url-edit">Website URL (for redirect tracking)</label>
+            <input type="url" id="client-website-url-edit" placeholder="https://client-site.com">
+            <button type="button" id="save-website-url" class="btn btn-primary">Save</button>
+          </div>
+        </div>
+      </section>
+      <section class="card">
+        <h2>Create campaign</h2>
+        <p class="hint">Clicks go to the client website URL set above. Ad link uses platform redirect.</p>
+        <div class="form-row">
+          <label for="campaign-name">Campaign name</label>
+          <input type="text" id="campaign-name" placeholder="My campaign">
+        </div>
+        <div class="form-row">
+          <label for="campaign-objective">Objective</label>
+          <select id="campaign-objective">
+            <option value="OUTCOME_TRAFFIC">Traffic</option>
+            <option value="OUTCOME_LEADS">Leads</option>
+            <option value="OUTCOME_AWARENESS">Awareness</option>
+            <option value="OUTCOME_ENGAGEMENT">Engagement</option>
+            <option value="OUTCOME_SALES">Sales</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="campaign-budget">Daily budget ($)</label>
+          <input type="number" id="campaign-budget" min="1" step="0.01" value="10">
+        </div>
+        <div class="form-row">
+          <label for="creative-title">Ad title</label>
+          <input type="text" id="creative-title" placeholder="Ad title">
+        </div>
+        <div class="form-row">
+          <label for="creative-body">Ad copy</label>
+          <textarea id="creative-body" rows="3" placeholder="Ad message"></textarea>
+        </div>
+        <div class="form-row">
+          <label for="creative-url">Destination URL (fallback; platform redirect is used)</label>
+          <input type="url" id="creative-url" placeholder="https://example.com">
+        </div>
+        <button type="button" id="create-draft" class="btn btn-primary">Create draft</button>
+      </section>
+      <section class="card">
+        <h2>Campaigns</h2>
+        <div id="campaigns-list">Loading…</div>
+      </section>
+      <section class="card">
+        <h2>Analytics</h2>
+        <button type="button" id="refresh-analytics" class="btn">Refresh</button>
+        <div id="analytics-table-wrap" class="table-wrap"></div>
+      </section>
+      <section class="card">
+        <details>
+          <summary>Track conversions on your website</summary>
+          <p class="hint">On your thank-you or conversion page, send the conversion to the platform so Meta can optimize.</p>
+          <div class="form-row">
+            <label>Redirect URL (used in ads)</label>
+            <code id="conversion-redirect-url" class="block-code"></code>
+          </div>
+          <div class="form-row">
+            <label>Conversion API</label>
+            <code id="conversion-api-snippet" class="block-code"></code>
+          </div>
+        </details>
+      </section>
+    </main>
+
+    <div id="msg-container"></div>
+  </div>
+  <script src="main.js"></script>
+</body>
+</html>

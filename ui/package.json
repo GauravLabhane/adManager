@@ -1,0 +1,11 @@
+{
+  "name": "ads-platform-ui",
+  "private": true,
+  "scripts": {
+    "start": "serve . -p 5173",
+    "start:py": "python3 -m http.server 5173"
+  },
+  "devDependencies": {
+    "serve": "^14.2.4"
+  }
+}
